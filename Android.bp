@@ -24,10 +24,7 @@ common_cflags = [
     "-DREGION_QUARANTINE_QUEUE_LENGTH=1024",
     "-DREGION_QUARANTINE_SKIP_THRESHOLD=33554432", // 32MiB
     "-DFREE_SLABS_QUARANTINE_RANDOM_LENGTH=32",
-    // Nothing Phone (2) / SM8475 kernel uses a 39-bit (512GiB) userspace address
-    // space. The upstream 32GiB value reserves 2 * 32GiB * 49 classes ~= 3TiB per
-    // process, which cannot fit. 1GiB reserves ~98GiB (~19% of the address space).
-    "-DCONFIG_CLASS_REGION_SIZE=1073741824", // 1GiB
+    "-DCONFIG_CLASS_REGION_SIZE=34359738368", // 32GiB
     "-DN_ARENA=1",
     "-DCONFIG_STATS=true",
     "-DCONFIG_SELF_INIT=false",
